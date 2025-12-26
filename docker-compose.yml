@@ -1,0 +1,16 @@
+services:
+  blockchain:
+    build: .
+    command: npx hardhat node --hostname 0.0.0.0
+    ports:
+      - "8545:8545"
+    environment:
+      - HARDHAT_CHAIN_ID=1337
+
+  deployer:
+    build: ./docker
+    depends_on:
+      - blockchain
+    environment:
+      - HARDHAT_NETWORK=localhost
+    command: sh ./docker/entrypoint.sh
